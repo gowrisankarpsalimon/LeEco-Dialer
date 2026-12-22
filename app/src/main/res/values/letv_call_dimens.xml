@@ -11,4 +11,5 @@
     <dimen name="leui_call_avatar_size">84dp</dimen>
     <dimen name="leui_call_avatar_radius">18dp</dimen>
     <string name="mute_call">Mute</string>
+    <color name="le_ic_dial_phone_color">#FFFFFF</color>
 </resources>
