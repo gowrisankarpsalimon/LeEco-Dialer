@@ -55,7 +55,10 @@ class LeSwipePanel(
 
         panel.orientation = LinearLayout.VERTICAL
         panel.gravity = Gravity.CENTER_HORIZONTAL
-        panel.setBackgroundResource(R.drawable.leui_blue_view)
+        panel.background = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(0xFF2A78D6.toInt(), 0xFF1464B4.toInt(), 0xFF0C538E.toInt())
+        )
         panel.setPadding(dp(24), dp(64), dp(24), 0)
 
         avatar.background = GradientDrawable().apply {
