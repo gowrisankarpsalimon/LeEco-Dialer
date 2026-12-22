@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="call_button_image_svg_size">28dp</dimen>
+    <dimen name="call_button_endcall_width">164dp</dimen>
+    <dimen name="call_button_endcall_height">52dp</dimen>
+    <dimen name="leui_call_button_size">76dp</dimen>
+    <dimen name="leui_call_button_marginbottom">6dp</dimen>
+    <dimen name="leui_call_button_textsize">12sp</dimen>
+    <dimen name="leui_call_avatar_size">84dp</dimen>
+    <dimen name="leui_call_avatar_radius">18dp</dimen>
+    <string name="mute_call">Mute</string>
+</resources>
