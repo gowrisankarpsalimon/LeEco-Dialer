@@ -16,6 +16,7 @@ import android.telecom.CallAudioState
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.OvershootInterpolator
@@ -50,6 +51,10 @@ class CallActivity : SimpleActivity() {
     }
 
     private val binding by viewBinding(ActivityCallBinding::inflate)
+
+    private val swipePanel by lazy {
+        LeSwipePanel(this, onAnswer = ::acceptCall, onReject = ::endCall).apply { visibility = View.GONE }
+    }
 
     private var isSpeakerOn = false
     private var isMicrophoneOff = false
@@ -126,22 +131,11 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun initButtons() = binding.apply {
-        if (config.disableSwipeToAnswer) {
-            callDraggable.beGone()
-            callDraggableBackground.beGone()
-            callLeftArrow.beGone()
-            callRightArrow.beGone()
-
-            callDecline.setOnClickListener {
-                endCall()
-            }
-
-            callAccept.setOnClickListener {
-                acceptCall()
-            }
-        } else {
-            handleSwipe()
-        }
+        // incoming calls are handled by LeSwipePanel
+        addContentView(
+            swipePanel,
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
 
         callToggleMicrophone.setOnClickListener {
             toggleMicrophone()
@@ -578,6 +572,7 @@ class CallActivity : SimpleActivity() {
 
         binding.apply {
             val (name, _, number, numberLabel) = callContact!!
+            swipePanel.setCaller(name, number, avatarUri)
             callerNameLabel.text = name.ifEmpty { getString(R.string.unknown_caller) }
             if (number.isNotEmpty() && number != name) {
                 callerNumber.text = number
@@ -730,6 +725,7 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun initOutgoingCallUI() {
+        swipePanel.hide()
         enableProximitySensor()
         binding.incomingCallHolder.beGone()
         binding.ongoingCallHolder.beVisible()
@@ -737,10 +733,12 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun callRinging() {
-        binding.incomingCallHolder.beVisible()
+        binding.incomingCallHolder.beGone()
+        swipePanel.show()
     }
 
     private fun callStarted() {
+        swipePanel.hide()
         enableProximitySensor()
         binding.incomingCallHolder.beGone()
         binding.ongoingCallHolder.beVisible()
