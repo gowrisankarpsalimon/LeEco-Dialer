@@ -4,13 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/call_holder"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#101216">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/on_hold_status_holder"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/cardview_shadow_start_color"
+        android:background="#262395EE"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -19,14 +20,15 @@
 
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:layout_margin="@dimen/normal_margin"
             android:contentDescription="@null"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_phone_vector" />
+            app:srcCompat="@drawable/ic_phone_vector"
+            app:tint="#2395EE" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/on_hold_caller_name"
@@ -35,12 +37,13 @@
             android:layout_margin="@dimen/normal_margin"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textSize="@dimen/call_status_text_size"
+            android:textColor="#FFFFFF"
+            android:textDirection="firstStrongLtr"
+            android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/on_hold_label"
             app:layout_constraintStart_toEndOf="@+id/imageView"
             app:layout_constraintTop_toTopOf="parent"
-            android:textDirection="firstStrongLtr"
             tools:text="0912 345 678" />
 
         <org.fossify.commons.views.MyTextView
@@ -49,7 +52,8 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/normal_margin"
             android:text="@string/call_on_hold"
-            android:textSize="@dimen/call_status_text_size"
+            android:textColor="#2395EE"
+            android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@+id/imageView"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/imageView" />
@@ -58,75 +62,75 @@
 
     <ImageView
         android:id="@+id/caller_avatar"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/activity_margin"
+        android:layout_width="@dimen/leui_call_avatar_size"
+        android:layout_height="@dimen/leui_call_avatar_size"
+        android:layout_marginTop="48dp"
         android:contentDescription="@null"
+        android:scaleType="centerCrop"
         app:layout_constraintBottom_toTopOf="@id/caller_name_label"
-        app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_max="@dimen/caller_avatar_max_size"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/on_hold_status_holder"
+        app:layout_constraintVertical_bias="0.18"
         app:layout_constraintVertical_chainStyle="packed"
-        tools:background="@drawable/circle_background"
-        tools:padding="16dp"
         tools:src="@drawable/ic_person_vector" />
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/caller_name_label"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/bigger_margin"
+        android:layout_marginTop="18dp"
         android:ellipsize="end"
+        android:fontFamily="sans-serif-light"
         android:gravity="center_horizontal"
         android:maxLines="2"
-        android:paddingStart="@dimen/medium_margin"
-        android:paddingEnd="@dimen/medium_margin"
-        android:textSize="@dimen/caller_name_text_size"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:textColor="#FFFFFF"
+        android:textDirection="firstStrongLtr"
+        android:textSize="28sp"
         app:layout_constraintBottom_toTopOf="@id/caller_number"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/caller_avatar"
-        android:textDirection="firstStrongLtr"
         tools:text="Caller name" />
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/caller_number"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/normal_margin"
+        android:layout_marginTop="6dp"
         android:gravity="center_horizontal"
-        android:textSize="@dimen/call_status_text_size"
+        android:textColor="#99FFFFFF"
+        android:textDirection="firstStrongLtr"
+        android:textSize="15sp"
         app:layout_constraintBottom_toTopOf="@id/call_status_label"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/caller_name_label"
-        android:textDirection="firstStrongLtr"
-        tools:text="+1 (123) 456-7890" />
+        tools:text="+91 98765 43210" />
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/call_status_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/normal_margin"
-        android:alpha="0.8"
-        android:textSize="@dimen/call_status_text_size"
+        android:layout_marginTop="8dp"
+        android:textColor="#99FFFFFF"
+        android:textSize="15sp"
         app:layout_constraintBottom_toTopOf="@id/hold_status_label"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/caller_number"
-        tools:text="Is Calling" />
+        tools:text="00:42" />
 
     <TextView
         android:id="@+id/hold_status_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/normal_margin"
-        android:alpha="0.8"
+        android:layout_marginTop="6dp"
         android:text="@string/call_on_hold"
-        android:textColor="@color/md_red"
-        android:textSize="@dimen/call_status_text_size"
+        android:textColor="#2395EE"
+        android:textSize="13sp"
         android:visibility="invisible"
         app:layout_constraintBottom_toTopOf="@id/guideline"
         app:layout_constraintEnd_toEndOf="parent"
@@ -136,29 +140,23 @@
 
     <ImageView
         android:id="@+id/call_sim_image"
-        android:layout_width="@dimen/normal_icon_size"
-        android:layout_height="0dp"
-        android:alpha="0.8"
-        android:background="?selectableItemBackgroundBorderless"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginEnd="6dp"
         android:src="@drawable/ic_sim_vector"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/call_status_label"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/call_status_label"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintHorizontal_chainStyle="packed"
-        app:layout_constraintStart_toEndOf="@+id/call_status_label"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/call_status_label" />
 
     <TextView
         android:id="@+id/call_sim_id"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:alpha="0.8"
         android:gravity="center"
-        android:textColor="@color/md_grey_black"
-        android:textSize="@dimen/bigger_text_size"
+        android:textColor="#101216"
+        android:textSize="10sp"
+        android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/call_sim_image"
         app:layout_constraintEnd_toEndOf="@+id/call_sim_image"
@@ -171,132 +169,176 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.5" />
+        app:layout_constraintGuide_percent="0.48" />
 
+    <!-- Letv 2-Row Labeled Action Grid -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ongoing_call_holder"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginVertical="@dimen/activity_margin"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp"
+        android:paddingHorizontal="28dp"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/call_end"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_max="@dimen/call_control_max_height"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/guideline"
-        app:layout_constraintVertical_bias="1"
         tools:visibility="visible">
 
         <androidx.constraintlayout.helper.widget.Flow
             android:id="@+id/button_grid"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginHorizontal="@dimen/medium_margin"
-            app:constraint_referenced_ids="call_toggle_microphone,call_toggle_speaker,call_dialpad,call_toggle_hold,call_add,call_manage,call_swap,call_merge"
-            app:flow_horizontalGap="@dimen/activity_margin"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="call_toggle_hold,call_add,call_manage,call_swap,call_merge,call_toggle_speaker,call_dialpad,call_toggle_microphone"
+            app:flow_horizontalGap="16dp"
+            app:flow_horizontalStyle="spread_inside"
             app:flow_maxElementsWrap="3"
-            app:flow_verticalGap="@dimen/activity_margin"
+            app:flow_verticalGap="22dp"
             app:flow_wrapMode="aligned"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:id="@+id/call_toggle_microphone"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_background"
-            android:contentDescription="@string/turn_microphone_off"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_microphone_off_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
-
-        <ImageView
-            android:id="@+id/call_toggle_speaker"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_background"
-            android:contentDescription="@string/turn_speaker_on"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_volume_up_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
-
-        <ImageView
-            android:id="@+id/call_dialpad"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_button_background_ripple"
-            android:contentDescription="@string/show_dialpad"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_dialpad_vector"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
-
-        <ImageView
+               <ImageView
             android:id="@+id/call_toggle_hold"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_background"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/hold_call"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_pause_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_hold" />
 
+        <TextView
+            android:id="@+id/label_hold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-14dp"
+            android:text="@string/hold_call"
+            android:textColor="@color/callbutton_svg_tint"
+            android:textSize="@dimen/leui_call_button_textsize"
+            app:layout_constraintEnd_toEndOf="@id/call_toggle_hold"
+            app:layout_constraintStart_toStartOf="@id/call_toggle_hold"
+            app:layout_constraintTop_toBottomOf="@id/call_toggle_hold" />
+      
         <ImageView
             android:id="@+id/call_add"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_button_background_ripple"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/call_add"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_add_call_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_add" />
+
+        <TextView
+            android:id="@+id/label_add"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-14dp"
+            android:text="@string/call_add"
+            android:textColor="@color/callbutton_svg_tint"
+            android:textSize="@dimen/leui_call_button_textsize"
+            app:layout_constraintEnd_toEndOf="@id/call_add"
+            app:layout_constraintStart_toStartOf="@id/call_add"
+            app:layout_constraintTop_toBottomOf="@id/call_add" />
 
         <ImageView
             android:id="@+id/call_manage"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_button_background_ripple"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/conference_manage"
-            android:padding="@dimen/activity_margin"
+            android:padding="22dp"
             android:src="@drawable/ic_people_vector"
             android:visibility="gone"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size"
             tools:visibility="visible" />
 
         <ImageView
             android:id="@+id/call_swap"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_button_background_ripple"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/call_swap"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_call_swap_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_swap" />
 
         <ImageView
             android:id="@+id/call_merge"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/circle_button_background_ripple"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/call_merge"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_call_merge_vector"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHeight_max="@dimen/call_control_button_size" />
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_merge" />
+
+        <ImageView
+            android:id="@+id/call_toggle_speaker"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/turn_speaker_on"
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_audio" />
+
+        <TextView
+            android:id="@+id/label_speaker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-14dp"
+            android:text="@string/audio_route_speaker"
+            android:textColor="@color/callbutton_svg_tint"
+            android:textSize="@dimen/leui_call_button_textsize"
+            app:layout_constraintEnd_toEndOf="@id/call_toggle_speaker"
+            app:layout_constraintStart_toStartOf="@id/call_toggle_speaker"
+            app:layout_constraintTop_toBottomOf="@id/call_toggle_speaker" />
+
+        <ImageView
+            android:id="@+id/call_dialpad"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/show_dialpad"
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_dialpad" />
+
+        <TextView
+            android:id="@+id/label_dialpad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-14dp"
+            android:text="@string/dialpad"
+            android:textColor="@color/callbutton_svg_tint"
+            android:textSize="@dimen/leui_call_button_textsize"
+            app:layout_constraintEnd_toEndOf="@id/call_dialpad"
+            app:layout_constraintStart_toStartOf="@id/call_dialpad"
+            app:layout_constraintTop_toBottomOf="@id/call_dialpad" />
+
+        <ImageView
+            android:id="@+id/call_toggle_microphone"
+            android:layout_width="@dimen/leui_call_button_size"
+            android:layout_height="@dimen/leui_call_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/turn_microphone_off"
+            android:padding="22dp"
+            android:src="@drawable/leui_ic_call_mute" />
+
+        <TextView
+            android:id="@+id/label_mute"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-14dp"
+            android:text="@string/mute_call"
+            android:textColor="@color/callbutton_svg_tint"
+            android:textSize="@dimen/leui_call_button_textsize"
+            app:layout_constraintEnd_toEndOf="@id/call_toggle_microphone"
+            app:layout_constraintStart_toStartOf="@id/call_toggle_microphone"
+            app:layout_constraintTop_toBottomOf="@id/call_toggle_microphone" />
 
         <androidx.constraintlayout.widget.Group
             android:id="@+id/controls_single_call"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="call_toggle_hold,call_add"
+            app:constraint_referenced_ids="call_toggle_hold,call_add,label_hold,label_add"
             tools:visibility="visible" />
 
         <androidx.constraintlayout.widget.Group
@@ -316,134 +358,25 @@
         tools:visibility="gone">
 
         <ImageView
-            android:id="@+id/call_decline"
-            android:layout_width="@dimen/incoming_call_button_size"
-            android:layout_height="@dimen/incoming_call_button_size"
-            android:clickable="false"
-            android:contentDescription="@string/decline_call"
-            android:padding="@dimen/medium_margin"
-            android:src="@drawable/ic_call_end"
-            app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toStartOf="@+id/call_draggable"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
-
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/call_decline_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/normal_margin"
-            android:text="@string/decline"
-            android:textSize="@dimen/bigger_text_size"
-            app:layout_constraintEnd_toEndOf="@+id/call_decline"
-            app:layout_constraintStart_toStartOf="@+id/call_decline"
-            app:layout_constraintTop_toBottomOf="@+id/call_decline" />
-
-        <ImageView
-            android:id="@+id/call_left_arrow"
-            android:layout_width="@dimen/incoming_call_arrow_size"
-            android:layout_height="@dimen/incoming_call_arrow_size"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:alpha="0.2"
-            android:contentDescription="@null"
-            android:padding="@dimen/medium_margin"
-            android:src="@drawable/ic_chevron_left_vector"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/call_accept"
-            app:layout_constraintHorizontal_bias="0.15"
-            app:layout_constraintStart_toEndOf="@+id/call_decline"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.8375" />
-
-        <ImageView
-            android:id="@+id/call_draggable_background"
-            android:layout_width="@dimen/incoming_call_button_size"
-            android:layout_height="@dimen/incoming_call_button_size"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:alpha="0.2"
-            android:contentDescription="@null"
-            android:padding="@dimen/medium_margin"
-            android:src="@drawable/pulsing_background"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/call_accept"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/call_decline"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.85" />
-
-        <ImageView
-            android:id="@+id/call_draggable"
-            android:layout_width="@dimen/incoming_call_button_size"
-            android:layout_height="@dimen/incoming_call_button_size"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:contentDescription="@string/decline_call"
-            android:padding="@dimen/activity_margin"
-            android:src="@drawable/ic_phone_down_vector"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/call_accept"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/call_decline"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.85" />
-
-        <ImageView
-            android:id="@+id/call_right_arrow"
-            android:layout_width="@dimen/incoming_call_arrow_size"
-            android:layout_height="@dimen/incoming_call_arrow_size"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:alpha="0.2"
-            android:contentDescription="@null"
-            android:padding="@dimen/medium_margin"
-            android:src="@drawable/ic_chevron_right_vector"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/call_accept"
-            app:layout_constraintHorizontal_bias="0.85"
-            app:layout_constraintStart_toEndOf="@+id/call_decline"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.8375" />
-
-        <ImageView
             android:id="@+id/call_accept"
-            android:layout_width="@dimen/incoming_call_button_size"
-            android:layout_height="@dimen/incoming_call_button_size"
-            android:clickable="false"
-            android:contentDescription="@string/accept_call"
-            android:elevation="@dimen/medium_margin"
-            android:padding="@dimen/medium_margin"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
             android:src="@drawable/ic_call_accept"
-            app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/call_draggable"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
-
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/call_accept_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/normal_margin"
-            android:elevation="@dimen/medium_margin"
-            android:text="@string/accept"
-            android:textSize="@dimen/bigger_text_size"
-            app:layout_constraintEnd_toEndOf="@+id/call_accept"
-            app:layout_constraintStart_toStartOf="@+id/call_accept"
-            app:layout_constraintTop_toBottomOf="@+id/call_accept" />
-
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
         android:id="@+id/dialpad_wrapper"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#E6101216"
         android:elevation="@dimen/medium_margin"
         android:orientation="vertical"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:background="@color/background">
+        app:layout_constraintStart_toStartOf="parent">
 
         <RelativeLayout
             android:id="@+id/dialpad_input_holder"
@@ -471,10 +404,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/medium_margin"
                 android:layout_marginEnd="@dimen/medium_margin"
-                android:layout_toEndOf="@id/dialpad_close"
                 android:layout_toStartOf="@+id/dialpad_clear_char"
+                android:layout_toEndOf="@id/dialpad_close"
                 android:gravity="center"
                 android:inputType="phone"
+                android:textColor="#FFFFFF"
                 android:textCursorDrawable="@null"
                 android:textSize="@dimen/dialpad_text_size"
                 tools:ignore="SpUsage" />
@@ -501,14 +435,17 @@
 
     </LinearLayout>
 
-    <ImageView
+      <ImageView
         android:id="@+id/call_end"
-        android:layout_width="@dimen/call_control_button_size"
-        android:layout_height="@dimen/call_control_button_size"
-        android:layout_marginBottom="@dimen/end_call_button_margin"
+        android:layout_width="@dimen/call_button_endcall_width"
+        android:layout_height="@dimen/call_button_endcall_height"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/end_call_background"
         android:contentDescription="@string/end_call"
         android:elevation="@dimen/big_margin"
-        android:src="@drawable/ic_call_end"
+        android:padding="13dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/leui_ic_call_endcall"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
