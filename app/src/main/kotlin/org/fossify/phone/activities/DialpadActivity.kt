@@ -121,26 +121,15 @@ class DialpadActivity : SimpleActivity() {
                 dialpad0Holder.visibility = View.INVISIBLE
             }
 
+            val outValue = TypedValue()
+            theme.resolveAttribute(android.R.attr.selectableItemBackground, outValue, true)
             arrayOf(
-                dialpad0Holder,
-                dialpad1Holder,
-                dialpad2Holder,
-                dialpad3Holder,
-                dialpad4Holder,
-                dialpad5Holder,
-                dialpad6Holder,
-                dialpad7Holder,
-                dialpad8Holder,
-                dialpad9Holder,
-                dialpadPlusHolder,
-                dialpadAsteriskHolder,
-                dialpadHashtagHolder
+                dialpad0Holder, dialpad1Holder, dialpad2Holder, dialpad3Holder, dialpad4Holder,
+                dialpad5Holder, dialpad6Holder, dialpad7Holder, dialpad8Holder, dialpad9Holder,
+                dialpadPlusHolder, dialpadAsteriskHolder, dialpadHashtagHolder
             ).forEach {
-                it.background =
-                    ResourcesCompat.getDrawable(resources, R.drawable.pill_background, theme)
-                it.background?.alpha = LOWER_ALPHA_INT
+                it.setBackgroundResource(outValue.resourceId)
             }
-        }
 
         setupOptionsMenu()
         speedDialValues = config.getSpeedDialValues()
@@ -205,13 +194,6 @@ class DialpadActivity : SimpleActivity() {
 
         val properPrimaryColor = getProperPrimaryColor()
         binding.apply {
-            val callIcon = resources.getColoredDrawableWithColor(
-                drawableId = R.drawable.ic_phone_vector,
-                color = properPrimaryColor.getContrastColor()
-            )
-            dialpadCallButton.setImageDrawable(callIcon)
-            dialpadCallButton.background.applyColorFilter(properPrimaryColor)
-
             letterFastscroller.textColor = getProperTextColor().getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
@@ -220,10 +202,11 @@ class DialpadActivity : SimpleActivity() {
         }
     }
 
-    override fun onResume() {
+     override fun onResume() {
         super.onResume()
         updateTextColors(binding.dialpadHolder)
-        binding.dialpadClearChar.applyColorFilter(getProperTextColor())
+        binding.dialpadInput.setTextColor(0xFF2395EE.toInt())
+        binding.dialpadClearChar.applyColorFilter(0xFFA6A7AE.toInt())
         setupTopAppBar(binding.dialpadAppbar, NavigationIcon.Arrow)
     }
 
