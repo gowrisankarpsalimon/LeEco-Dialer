@@ -130,6 +130,7 @@ class DialpadActivity : SimpleActivity() {
             ).forEach {
                 it.setBackgroundResource(outValue.resourceId)
             }
+        }
 
         setupOptionsMenu()
         speedDialValues = config.getSpeedDialValues()
