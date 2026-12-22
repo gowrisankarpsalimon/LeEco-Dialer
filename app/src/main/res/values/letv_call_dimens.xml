@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="call_button_image_svg_size">28dp</dimen>
+    <dimen name="call_endcall_button_svg_size">34dp</dimen>
+    <dimen name="call_sms_reject_svg_size">28dp</dimen>
     <dimen name="call_button_endcall_width">164dp</dimen>
     <dimen name="call_button_endcall_height">52dp</dimen>
     <dimen name="leui_call_button_size">76dp</dimen>
