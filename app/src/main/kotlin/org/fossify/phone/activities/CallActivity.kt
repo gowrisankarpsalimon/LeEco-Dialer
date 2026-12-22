@@ -216,6 +216,7 @@ class CallActivity : SimpleActivity() {
             dialpadHeight = dialpadWrapper.height.toFloat()
         }
     }
+  
     private fun dialpadPressed(char: Char) {
         CallManager.keypad(char)
         binding.dialpadInput.addCharacter(char)
@@ -444,235 +445,7 @@ class CallActivity : SimpleActivity() {
         }
     }
 
-    private fun dialpadPressed(char: Char) {
-        CallManager.keypad(char)
-        binding.dialpadInput.addCharacter(char)
-    }
-
-    private fun changeCallAudioRoute() {
-        val supportAudioRoutes = CallManager.getSupportedAudioRoutes()
-        if (supportAudioRoutes.contains(AudioRoute.BLUETOOTH)) {
-            createOrUpdateAudioRouteChooser(supportAudioRoutes)
-        } else {
-            val isSpeakerOn = !isSpeakerOn
-            val newRoute = if (isSpeakerOn) CallAudioState.ROUTE_SPEAKER else CallAudioState.ROUTE_WIRED_OR_EARPIECE
-            CallManager.setAudioRoute(newRoute)
-        }
-    }
-
-    private fun createOrUpdateAudioRouteChooser(routes: Array<AudioRoute>, create: Boolean = true) {
-        val callAudioRoute = CallManager.getCallAudioRoute()
-        val items = routes
-            .sortedByDescending { it.route }
-            .map {
-                SimpleListItem(id = it.route, textRes = it.stringRes, imageRes = it.iconRes, selected = it == callAudioRoute)
-            }
-            .toTypedArray()
-
-        if (audioRouteChooserDialog?.isVisible == true) {
-            audioRouteChooserDialog?.updateChooserItems(items)
-        } else if (create) {
-            audioRouteChooserDialog = DynamicBottomSheetChooserDialog.createChooser(
-                fragmentManager = supportFragmentManager,
-                title = R.string.choose_audio_route,
-                items = items
-            ) {
-                audioRouteChooserDialog = null
-                CallManager.setAudioRoute(it.id)
-            }
-        }
-    }
-
-    private fun updateCallAudioState(route: AudioRoute?) {
-        if (route != null) {
-            isMicrophoneOff = audioManager.isMicrophoneMute
-            updateMicrophoneButton()
-
-            isSpeakerOn = route == AudioRoute.SPEAKER
-            val supportedAudioRoutes = CallManager.getSupportedAudioRoutes()
-            binding.callToggleSpeaker.apply {
-                val bluetoothConnected = supportedAudioRoutes.contains(AudioRoute.BLUETOOTH)
-                contentDescription = if (bluetoothConnected) {
-                    getString(R.string.choose_audio_route)
-                } else {
-                    getString(if (isSpeakerOn) R.string.turn_speaker_off else R.string.turn_speaker_on)
-                }
-                if (route == AudioRoute.WIRED_HEADSET) {
-                    setImageResource(R.drawable.ic_volume_down_vector)
-                } else {
-                    setImageResource(route.iconRes)
-                }
-            }
-            toggleButtonColor(binding.callToggleSpeaker, enabled = route != AudioRoute.EARPIECE && route != AudioRoute.WIRED_HEADSET)
-            createOrUpdateAudioRouteChooser(supportedAudioRoutes, create = false)
-
-            if (isSpeakerOn) {
-                disableProximitySensor()
-            } else {
-                enableProximitySensor()
-            }
-        }
-    }
-
-    private fun toggleMicrophone() {
-        isMicrophoneOff = !isMicrophoneOff
-        audioManager.isMicrophoneMute = isMicrophoneOff
-        CallManager.inCallService?.setMuted(isMicrophoneOff)
-        updateMicrophoneButton()
-    }
-
-    private fun updateMicrophoneButton() {
-        toggleButtonColor(binding.callToggleMicrophone, isMicrophoneOff)
-        binding.callToggleMicrophone.contentDescription = getString(if (isMicrophoneOff) R.string.turn_microphone_on else R.string.turn_microphone_off)
-    }
-
-    private fun toggleDialpadVisibility() {
-        if (binding.dialpadWrapper.isVisible()) hideDialpad() else showDialpad()
-    }
-
-    private fun findVisibleViewsUnderDialpad(): Sequence<Pair<View, Float>> {
-        return binding.ongoingCallHolder.children
-            .filter { it is ImageView && it.isVisible() }
-            .map { view -> Pair(view, view.alpha) }
-    }
-
-    private fun showDialpad() {
-        binding.dialpadWrapper.apply {
-            updatePadding(
-                bottom = binding.root.bottom - binding.callEnd.top + resources.getDimensionPixelSize(R.dimen.activity_margin)
-            )
-
-            translationY = dialpadHeight
-            alpha = 0f
-            animate()
-                .withStartAction { beVisible() }
-                .setInterpolator(AccelerateDecelerateInterpolator())
-                .setDuration(200L)
-                .alpha(1f)
-                .translationY(0f)
-                .start()
-        }
-
-        viewsUnderDialpad.clear()
-        viewsUnderDialpad.addAll(findVisibleViewsUnderDialpad())
-        viewsUnderDialpad.forEach { (view, _) ->
-            view.run {
-                animate().scaleX(0f).alpha(0f).withEndAction { beGone() }.duration = 250L
-                animate().scaleY(0f).alpha(0f).withEndAction { beGone() }.duration = 250L
-            }
-        }
-    }
-
-    private fun hideDialpad() {
-        binding.dialpadWrapper.animate()
-            .withEndAction { binding.dialpadWrapper.beGone() }
-            .setInterpolator(AccelerateDecelerateInterpolator())
-            .setDuration(200L)
-            .alpha(0f)
-            .translationY(dialpadHeight)
-            .start()
-
-        viewsUnderDialpad.forEach { (view, alpha) ->
-            view.run {
-                animate().withStartAction { beVisible() }.setInterpolator(OvershootInterpolator()).scaleX(1f).alpha(alpha).duration = 250L
-                animate().withStartAction { beVisible() }.setInterpolator(OvershootInterpolator()).scaleY(1f).alpha(alpha).duration = 250L
-            }
-        }
-    }
-
-    private fun toggleHold() {
-        val isOnHold = CallManager.toggleHold()
-        toggleButtonColor(binding.callToggleHold, isOnHold)
-        binding.callToggleHold.contentDescription = getString(if (isOnHold) R.string.resume_call else R.string.hold_call)
-        binding.holdStatusLabel.beInvisibleIf(!isOnHold)
-    }
-
-    private fun updateOtherPersonsInfo(avatarUri: String?) {
-        if (callContact == null) {
-            return
-        }
-
-        binding.apply {
-            val (name, _, number, numberLabel) = callContact!!
-            swipePanel.setCaller(name, number, avatarUri)
-            callerNameLabel.text = name.ifEmpty { getString(R.string.unknown_caller) }
-            if (number.isNotEmpty() && number != name) {
-                callerNumber.text = number
-
-                if (numberLabel.isNotEmpty()) {
-                    callerNumber.text = "$number - $numberLabel"
-                }
-            } else {
-                callerNumber.beGone()
-            }
-
-            callerAvatar.apply {
-                val cornerRadius = resources.getDimension(R.dimen.leui_call_avatar_radius)
-                if (avatarUri.isNullOrEmpty()) {
-                    background = GradientDrawable().apply {
-                        setColor(0x332395EE)
-                        this.cornerRadius = cornerRadius
-                    }
-                    setImageResource(R.drawable.ic_person_vector)
-                    setPadding(resources.getDimensionPixelSize(R.dimen.activity_margin))
-                    applyColorFilter(Color.WHITE)
-                } else {
-                    background = null
-                    setPadding(0, 0, 0, 0)
-                    clearColorFilter()
-                    if (!isFinishing && !isDestroyed) {
-                        Glide.with(this)
-                            .load(avatarUri)
-                            .transform(CenterCrop(), RoundedCorners(cornerRadius.toInt()))
-                            .into(this)
-                    }
-                }
-            }
-        }
-    }
-
-    private fun getContactNameOrNumber(contact: CallContact): String {
-        return contact.name.ifEmpty {
-            contact.number.ifEmpty {
-                getString(R.string.unknown_caller)
-            }
-        }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun checkCalledSIMCard() {
-        try {
-            val simLabels = getAvailableSIMCardLabels()
-            if (simLabels.size > 1) {
-                simLabels.forEachIndexed { index, sim ->
-                    if (sim.handle == CallManager.getPrimaryCall()?.details?.accountHandle) {
-                        binding.apply {
-                            callSimId.text = sim.id.toString()
-                            callSimId.beVisible()
-                            callSimImage.beVisible()
-                            val simColor = sim.color.adjustForContrast(getProperBackgroundColor())
-                            callSimId.setTextColor(simColor.getContrastColor())
-                            callSimImage.applyColorFilter(simColor)
-                        }
-
-                        val acceptDrawableId = when (index) {
-                            0 -> R.drawable.ic_phone_one_vector
-                            1 -> R.drawable.ic_phone_two_vector
-                            else -> R.drawable.ic_phone_vector
-                        }
-
-                        val rippleBg = resources.getDrawable(R.drawable.ic_call_accept, theme) as RippleDrawable
-                        val layerDrawable = rippleBg.findDrawableByLayerId(R.id.accept_call_background_holder) as LayerDrawable
-                        layerDrawable.setDrawableByLayerId(R.id.accept_call_icon, getDrawable(acceptDrawableId))
-                        binding.callAccept.setImageDrawable(rippleBg)
-                    }
-                }
-            }
-        } catch (ignored: Exception) {
-        }
-    }
-
-    private fun updateCallState(call: Call) {
+      private fun updateCallState(call: Call) {
         val state = call.getStateCompat()
         when (state) {
             Call.STATE_RINGING -> callRinging()
@@ -687,6 +460,132 @@ class CallActivity : SimpleActivity() {
             Call.STATE_CONNECTING, Call.STATE_DIALING -> R.string.dialing
             else -> 0
         }
+
+        binding.apply {
+            if (statusTextId != 0) {
+                callStatusLabel.text = getString(statusTextId)
+            }
+
+            callManage.beVisibleIf(!isCallEnded && call.hasCapability(Call.Details.CAPABILITY_MANAGE_CONFERENCE))
+            setActionButtonEnabled(callSwap, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
+            setActionButtonEnabled(callMerge, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
+        }
+    }
+
+    private fun updateState() {
+        val phoneState = CallManager.getPhoneState()
+        if (phoneState is SingleCall) {
+            updateCallState(phoneState.call)
+            updateCallOnHoldState(null)
+            val state = phoneState.call.getStateCompat()
+            val isSingleCallActionsEnabled = !isCallEnded && (state == Call.STATE_ACTIVE || state == Call.STATE_DISCONNECTED
+                || state == Call.STATE_DISCONNECTING || state == Call.STATE_HOLDING)
+            setActionButtonEnabled(binding.callToggleHold, isSingleCallActionsEnabled)
+            setActionButtonEnabled(binding.callAdd, isSingleCallActionsEnabled)
+        } else if (phoneState is TwoCalls) {
+            updateCallState(phoneState.active)
+            updateCallOnHoldState(phoneState.onHold)
+        }
+
+        updateCallAudioState(CallManager.getCallAudioRoute())
+    }
+
+    private fun updateCallOnHoldState(call: Call?) {
+        val hasCallOnHold = call != null
+        if (hasCallOnHold) {
+            getCallContact(applicationContext, call) { contact ->
+                runOnUiThread {
+                    binding.onHoldCallerName.text = getContactNameOrNumber(contact)
+                }
+            }
+        }
+        binding.apply {
+            onHoldStatusHolder.beVisibleIf(hasCallOnHold)
+            controlsSingleCall.beVisibleIf(!hasCallOnHold)
+            controlsTwoCalls.beVisibleIf(hasCallOnHold)
+        }
+    }
+
+    private fun updateCallContactInfo(call: Call?) {
+        getCallContact(applicationContext, call) { contact ->
+            if (call != CallManager.getPrimaryCall()) {
+                return@getCallContact
+            }
+            callContact = contact
+            val avatar = if (!call.isConference()) contact.photoUri else null
+            runOnUiThread {
+                updateOtherPersonsInfo(avatar)
+                checkCalledSIMCard()
+            }
+        }
+    }
+
+    private fun acceptCall() {
+        CallManager.accept()
+    }
+
+    private fun initOutgoingCallUI() {
+        swipePanel.hide()
+        enableProximitySensor()
+        binding.incomingCallHolder.beGone()
+        binding.ongoingCallHolder.beVisible()
+        binding.callEnd.beVisible()
+    }
+
+    private fun callRinging() {
+        binding.incomingCallHolder.beGone()
+        swipePanel.show()
+    }
+
+    private fun callStarted() {
+        swipePanel.hide()
+        enableProximitySensor()
+        binding.incomingCallHolder.beGone()
+        binding.ongoingCallHolder.beVisible()
+        binding.callEnd.beVisible()
+        callDurationHandler.removeCallbacks(updateCallDurationTask)
+        callDurationHandler.post(updateCallDurationTask)
+    }
+
+    private fun showPhoneAccountPicker() {
+        if (callContact != null) {
+            getHandleToUse(intent, callContact!!.number) { handle ->
+                CallManager.getPrimaryCall()?.phoneAccountSelected(handle, false)
+            }
+        }
+    }
+
+    private fun endCall() {
+        CallManager.reject()
+        disableProximitySensor()
+        audioRouteChooserDialog?.dismissAllowingStateLoss()
+
+        if (isCallEnded) {
+            safeFinishAndRemoveTask()
+            return
+        }
+
+        try {
+            audioManager.mode = AudioManager.MODE_NORMAL
+        } catch (ignored: Exception) {
+        }
+
+        isCallEnded = true
+        runOnUiThread {
+            if (callDuration > 0) {
+                disableAllActionButtons()
+                @SuppressLint("SetTextI18n")
+                binding.callStatusLabel.text = "${callDuration.getFormattedDuration()} (${getString(R.string.call_ended)})"
+                Handler(mainLooper).postDelayed(3000) {
+                    safeFinishAndRemoveTask()
+                }
+            } else {
+                disableAllActionButtons()
+                binding.callStatusLabel.text = getString(R.string.call_ended)
+                finish()
+            }
+        }
+    }
 
     private fun safeFinishAndRemoveTask() {
         try {
