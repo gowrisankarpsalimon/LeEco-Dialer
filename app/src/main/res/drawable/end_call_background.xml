@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/call_button_endcall_height" />
+            <solid android:color="#e63c40" />
+        </shape>
+    </item>
+    <item android:state_enabled="true" android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/call_button_endcall_height" />
+                    <solid android:color="#a12a2d" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/call_button_endcall_height" />
+                    <solid android:color="#a12a2d" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/call_button_endcall_height" />
+            <solid android:color="#e63c40" />
+        </shape>
+    </item>
+</selector>
