@@ -3,12 +3,14 @@ package org.fossify.phone.activities
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -16,23 +18,28 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import org.fossify.phone.R
+import kotlin.math.abs
 import kotlin.math.max
 
-/** Incoming call screen: drag the blue panel up to answer, down to reject. */
+/** Letv EUI Incoming Call Screen: drag up to answer, down to reject. */
 @SuppressLint("ViewConstructor", "SetTextI18n")
 class LeSwipePanel(
     context: Context,
     private val onAnswer: () -> Unit,
     private val onReject: () -> Unit,
+    private val onMinimize: (() -> Unit)? = null,
 ) : FrameLayout(context) {
-    private val restFraction = 0.43f    // where the panel's top edge sits while ringing
-    private val triggerFraction = 0.18f // drag distance needed, as part of screen height
+    private val restFraction = 0.44f
+    private val triggerFraction = 0.16f
 
     private val panel = LinearLayout(context)
-    private val hint = label("Swipe up to answer and down to reject", 14f, 0xB3FFFFFF.toInt())
+    private val hint = label("Swipe up to answer and down to reject", 14f, 0xCCFFFFFF.toInt())
     private val avatar = ImageView(context)
-    private val nameView = label("", 28f, Color.WHITE)
-    private val numberView = label("", 16f, 0xCCFFFFFF.toInt())
+    private val nameView = label("", 28f, Color.WHITE).apply {
+        typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+    }
+    private val numberView = label("", 15f, 0x99FFFFFF.toInt())
+    private val statusView = label("Incoming call", 14f, 0x99FFFFFF.toInt())
     private var startY = 0f
     private var startTranslation = 0f
     private var done = false
@@ -48,25 +55,28 @@ class LeSwipePanel(
 
         panel.orientation = LinearLayout.VERTICAL
         panel.gravity = Gravity.CENTER_HORIZONTAL
-        panel.background = GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(0xFF2A78D6.toInt(), 0xFF0C538E.toInt())
-        )
-        panel.setPadding(dp(24), dp(72), dp(24), 0)
+        panel.setBackgroundResource(R.drawable.leui_blue_view)
+        panel.setPadding(dp(24), dp(64), dp(24), 0)
 
         avatar.background = GradientDrawable().apply {
-            setColor(0x40FFFFFF)
+            setColor(0x33FFFFFF)
             cornerRadius = dp(18).toFloat()
         }
         showDefaultAvatar()
-        panel.addView(avatar, LinearLayout.LayoutParams(dp(88), dp(88)))
-        panel.addView(nameView, textParams(20))
+        panel.addView(avatar, LinearLayout.LayoutParams(dp(84), dp(84)))
+        panel.addView(nameView, textParams(18))
         panel.addView(numberView, textParams(6))
+        panel.addView(statusView, textParams(8))
         addView(panel, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
-        // tap buttons as a backup to the gesture
-        addView(button("Decline") { finishSwipe(false) }, buttonParams(Gravity.BOTTOM or Gravity.START))
-        addView(button("Answer") { finishSwipe(true) }, buttonParams(Gravity.BOTTOM or Gravity.END))
+        addView(
+            cornerIconButton(R.drawable.leui_ic_move_screen_back) { onMinimize?.invoke() },
+            buttonParams(Gravity.BOTTOM or Gravity.START)
+        )
+        addView(
+            cornerIconButton(R.drawable.leui_ic_sms_reject) { finishSwipe(false) },
+            buttonParams(Gravity.BOTTOM or Gravity.END)
+        )
 
         handleDrag()
     }
@@ -103,7 +113,7 @@ class LeSwipePanel(
     private fun reset() {
         panel.animate().cancel()
         panel.translationY = restY
-        hint.translationY = restY - dp(48)
+        hint.translationY = restY - dp(44)
         hint.alpha = 1f
     }
 
@@ -126,8 +136,8 @@ class LeSwipePanel(
 
                 MotionEvent.ACTION_MOVE -> {
                     panel.translationY = max(0f, startTranslation + event.rawY - startY)
-                    hint.translationY = panel.translationY - dp(48)
-                    val moved = kotlin.math.abs(panel.translationY - restY)
+                    hint.translationY = panel.translationY - dp(44)
+                    val moved = abs(panel.translationY - restY)
                     hint.alpha = max(0f, 1f - moved / (height * triggerFraction))
                 }
 
@@ -149,7 +159,7 @@ class LeSwipePanel(
 
     private fun springBack() {
         panel.animate().translationY(restY).setDuration(220).start()
-        hint.animate().translationY(restY - dp(48)).alpha(1f).setDuration(220).start()
+        hint.animate().translationY(restY - dp(44)).alpha(1f).setDuration(220).start()
     }
 
     private fun finishSwipe(answer: Boolean) {
@@ -171,14 +181,17 @@ class LeSwipePanel(
         gravity = Gravity.CENTER
     }
 
-    private fun button(value: String, action: () -> Unit) = label(value, 16f, Color.WHITE).apply {
-        setPadding(dp(24), dp(16), dp(24), dp(16))
+    private fun cornerIconButton(iconRes: Int, action: () -> Unit) = ImageButton(context).apply {
+        setImageResource(iconRes)
+        setColorFilter(Color.WHITE)
+        setBackgroundColor(Color.TRANSPARENT)
+        setPadding(dp(20), dp(20), dp(20), dp(20))
         setOnClickListener { action() }
     }
 
     private fun buttonParams(place: Int) =
         LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, place).apply {
-            setMargins(dp(16), 0, dp(16), dp(48))
+            setMargins(dp(20), 0, dp(20), dp(36))
         }
 
     private fun textParams(top: Int) =
