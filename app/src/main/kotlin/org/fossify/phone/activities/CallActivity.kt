@@ -169,13 +169,14 @@ class CallActivity : SimpleActivity() {
             dialpad8Holder.setOnClickListener { dialpadPressed('8') }
             dialpad9Holder.setOnClickListener { dialpadPressed('9') }
 
+            val outValue = android.util.TypedValue()
+            theme.resolveAttribute(android.R.attr.selectableItemBackground, outValue, true)
             arrayOf(
                 dialpad0Holder, dialpad1Holder, dialpad2Holder, dialpad3Holder, dialpad4Holder,
                 dialpad5Holder, dialpad6Holder, dialpad7Holder, dialpad8Holder, dialpad9Holder,
                 dialpadPlusHolder, dialpadAsteriskHolder, dialpadHashtagHolder
             ).forEach {
-                it.background = ResourcesCompat.getDrawable(resources, R.drawable.pill_background, theme)
-                it.background?.alpha = LOWER_ALPHA_INT
+                it.setBackgroundResource(outValue.resourceId)
             }
 
             dialpad0Holder.setOnLongClickListener { dialpadPressed('+'); true }
