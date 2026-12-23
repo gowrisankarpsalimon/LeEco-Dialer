@@ -1,347 +1,450 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://android.com"
+    xmlns:tools="http://android.com"
     android:id="@+id/dialpad_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_alignParentBottom="true"
+    android:background="#FFFFFF"
     android:focusableInTouchMode="true"
     android:layoutDirection="ltr"
-    android:paddingStart="@dimen/medium_margin"
-    android:paddingTop="@dimen/medium_margin"
-    android:paddingEnd="@dimen/medium_margin"
+    android:orientation="vertical"
     tools:ignore="HardcodedText">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_1_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/one"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_2_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_2_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_2_holder">
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DFDFDF" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_1"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
-            android:text="1" />
+    <!-- Row 1: 1, 2, 3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal">
 
-    </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/dialpad_1_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/one"
+            android:gravity="center">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_2_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/two"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_3_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_1_holder">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="1"
+                android:textColor="#000000"
+                android:textSize="28sp" />
+        </RelativeLayout>
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_2"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="2" />
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_2_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_2"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="ABC" />
-    </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/dialpad_2_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/two"
+            android:gravity="center">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_3_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/three"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_2_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_2_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_2_holder">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="2"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_3"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_2_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_2"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="ABC"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_3_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_3"
-            android:text="DEF" />
-    </RelativeLayout>
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_4_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/four"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_5_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_5_holder">
+        <RelativeLayout
+            android:id="@+id/dialpad_3_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/three"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_4"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="4" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="3"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_4_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_4"
-            android:text="GHI" />
-    </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_3_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_3"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="DEF"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_5_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/five"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_6_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_4_holder">
+    <!-- Row 2: 4, 5, 6 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_5"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="5" />
+        <RelativeLayout
+            android:id="@+id/dialpad_4_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/four"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_5_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_5"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="JKL" />
-    </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="4"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_6_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/six"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_5_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_5_holder">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_4_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_4"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="GHI"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_6"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="6" />
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_6_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_6"
-            android:text="MNO" />
-    </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/dialpad_5_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/five"
+            android:gravity="center">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_7_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/seven"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_8_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_8_holder">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="5"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_7"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="7" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_5_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_5"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="JKL"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_7_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_7"
-            android:text="PQRS" />
-    </RelativeLayout>
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_8_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/eight"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_9_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_7_holder">
+        <RelativeLayout
+            android:id="@+id/dialpad_6_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/six"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_8"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="8" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="6"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_8_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_8"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="TUV" />
-    </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_6_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_6"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="MNO"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_9_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/nine"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_8_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_8_holder">
+    <!-- Row 3: 7, 8, 9 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_9"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="9" />
+        <RelativeLayout
+            android:id="@+id/dialpad_7_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/seven"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_9_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_9"
-            android:text="WXYZ" />
-    </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="7"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_asterisk_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/asterisk"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_0_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_7_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_7"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="PQRS"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_asterisk"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="*" />
-    </RelativeLayout>
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_0_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/zero"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_hashtag_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_asterisk_holder">
+        <RelativeLayout
+            android:id="@+id/dialpad_8_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/eight"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_0"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_8"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="8"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_plus_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_0"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="+" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_8_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_8"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="TUV"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
 
-    </RelativeLayout>
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_plus_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/zero"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_hashtag_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_asterisk_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+        <RelativeLayout
+            android:id="@+id/dialpad_9_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/nine"
+            android:gravity="center">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_plus_alt"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="+" />
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_9"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="9"
+                android:textColor="#000000"
+                android:textSize="28sp" />
 
-    </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_9_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_9"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="WXYZ"
+                android:textColor="#A6A7AE"
+                android:textSize="10sp" />
+        </RelativeLayout>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DFDFDF" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_hashtag_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/hashtag"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_0_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+    <!-- Row 4: *, 0/+, # -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal">
 
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/dialpad_hashtag"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="#" />
+        <RelativeLayout
+            android:id="@+id/dialpad_asterisk_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/asterisk"
+            android:gravity="center">
 
-    </RelativeLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_asterisk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-light"
+                android:text="*"
+                android:textColor="#000000"
+                android:textSize="28sp" />
+        </RelativeLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
+
+        <RelativeLayout
+            android:id="@+id/dialpad_0_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/zero"
+            android:gravity="center">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="sans-serif-light"
+                android:text="0"
+                android:textColor="#000000"
+                android:textSize="28sp" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_plus_letters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/dialpad_0"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-4dp"
+                android:text="+"
+                android:textColor="#A6A7AE"
+                android:textSize="11sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/dialpad_plus_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/zero"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_plus_alt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-light"
+                android:text="+"
+                android:textColor="#000000"
+                android:textSize="28sp" />
+        </RelativeLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#DFDFDF" />
+
+        <RelativeLayout
+            android:id="@+id/dialpad_hashtag_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/hashtag"
+            android:gravity="center">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dialpad_hashtag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-light"
+                android:text="#"
+                android:textColor="#000000"
+                android:textSize="28sp" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DFDFDF" />
+
+</LinearLayout>
